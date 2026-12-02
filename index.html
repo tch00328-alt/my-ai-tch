@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="tch 的 AI LINE 貼圖作品與創作心得，收錄女孩與恰口貼圖，以及從製作、修改到分享的學習過程。">
+<title>讓心意成為貼圖，讓家人更加親近｜tch</title>
+<style>
+:root{color-scheme:light;--bg:#faf6ee;--paper:#fffdf8;--ink:#202e44;--sub:#544653;--line:#c7b9b3;--accent:#793b50;--soft:#f5e3e4;--gold:#956028;--head:4.8rem}
+@media(prefers-color-scheme:dark){:root:not([data-theme]){color-scheme:dark;--bg:#181e29;--paper:#222a37;--ink:#f7eee3;--sub:#ead4d9;--line:#736770;--accent:#ffc2d3;--soft:#392b39;--gold:#f4c690}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#181e29;--paper:#222a37;--ink:#f7eee3;--sub:#ead4d9;--line:#736770;--accent:#ffc2d3;--soft:#392b39;--gold:#f4c690}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-padding-top:calc(var(--head) + 1rem)}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.25rem/1.8 "Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif}
+h1,h2{font-family:"Noto Serif TC","Songti TC","PMingLiU",serif;line-height:1.3;text-wrap:balance}
+h1{font-size:clamp(2.4rem,6vw,5rem);margin:.35em 0}
+h2{font-size:clamp(1.75rem,4vw,2.7rem);margin:0 0 1.1rem}
+p{margin:0 0 1em}
+a{color:var(--accent);text-underline-offset:.2em}
+button,.button{font:inherit;min-height:56px;display:inline-flex;align-items:center;justify-content:center;padding:.35rem .9rem;border:1px solid var(--line);border-radius:.6rem;background:var(--paper);color:var(--ink);cursor:pointer;text-align:center;text-decoration:none}
+.primary,[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+.skip{position:fixed;top:-6rem;left:1rem;z-index:9}.skip:focus{top:.5rem}
+header{position:fixed;inset:0 0 auto;background:var(--paper);border-bottom:1px solid var(--line);z-index:5}
+.bar,nav,main,footer{width:min(70rem,calc(100% - 2rem));margin:auto}
+.bar{height:var(--head);display:flex;align-items:center;justify-content:space-between;gap:.45rem}
+.brand{font-weight:bold;letter-spacing:.05em}
+nav{display:flex;gap:.5rem;flex-wrap:wrap;padding:0 0 1rem;max-height:calc(100dvh - var(--head));overflow:auto}
+nav[hidden]{display:none}
+main{padding-top:var(--head)}
+section,article{padding:clamp(2.6rem,7vw,6rem) 0;border-bottom:1px solid var(--line)}
+.hero,.spread{display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(1.5rem,5vw,4rem);align-items:center}
+.hero img,.photo{width:100%;display:block;border-radius:1rem}
+#how .photo{width:min(100%,20rem,65svh);height:auto;aspect-ratio:16/9;object-fit:contain}
+.hero figure{width:min(100%,18rem,32svh);justify-self:end}
+.hero img{height:auto;aspect-ratio:auto;object-fit:contain}
+figure{margin:0}
+figcaption{color:var(--sub);margin-top:.5rem}
+blockquote{margin:1.4rem 0;padding:1rem 1.25rem;border-left:4px solid var(--gold);background:var(--paper)}
+.actions{display:flex;flex-wrap:wrap;gap:.55rem}
+article p{max-width:37em}
+.prose{max-width:43rem}
+.spread .accent-image{max-width:15rem;justify-self:center;width:100%}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(8.75rem,100%),1fr));gap:.85rem;margin-top:1.4rem}
+.card{display:flex;flex-direction:column;width:100%;background:var(--paper);padding:.65rem}
+.card img,.card canvas{width:100%;aspect-ratio:1;object-fit:contain}
+.card.featured{background:var(--soft)}
+dialog{background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:1rem;width:min(33rem,calc(100% - 1.5rem));max-height:90dvh;padding:1rem}
+dialog::backdrop{background:#141820bb}
+.preview-media{display:grid;place-items:center}.preview-media img,.preview-media canvas{width:min(100%,23rem);height:min(42dvh,23rem);object-fit:contain}
+footer{padding:2rem 0}.media-row{margin-top:1.5rem}
+@media(max-width:760px){.hero,.spread{grid-template-columns:1fr}.hero figure{justify-self:start}.spread .accent-image{justify-self:start}nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.bar .button,.bar button{font-size:1rem}}
+@media(prefers-reduced-motion:no-preference){button,.button{transition:background-color .16s,color .16s}} 
+</style>
+</head>
+<body>
+<a class="skip button" href="#main">跳到主要內容</a>
+<header>
+  <div class="bar">
+    <a class="brand button" href="#home">tch ／首頁</a>
+    <button id="menu-button" aria-controls="chapter-menu" aria-expanded="false">章節選單</button>
+  </div>
+  <nav id="chapter-menu" aria-label="章節選單" hidden>
+    <a class="button" href="#home">首頁</a><a class="button" href="#why">創作初心</a><a class="button" href="#works">貼圖作品</a><a class="button" href="#how">創作歷程</a><a class="button" href="#growth">學習與分享</a><a class="button" href="#reflection">整體心得</a>
+    <button id="theme">切換深色模式</button>
+  </nav>
+</header>
+<main id="main" tabindex="-1">
+<section id="home" class="hero" tabindex="-1">
+  <div>
+    <p>tch｜地政士・慈濟志工・慈濟大學第三人生大學進修生</p>
+    <h1>讓心意成為貼圖，讓家人更加親近</h1>
+    <p>——我的 AI LINE 貼圖創作心得</p>
+    <p>我是 tch，一名地政士，也是一名慈濟志工。如今，我也重返校園，在慈濟大學第三人生大學進修。這次，我試著用 AI 把家人和恰口的可愛模樣做成 LINE 貼圖，和家人朋友分享，也多了一種表達心意的方式。</p>
+    <blockquote>透過這次創作，我多了一種表達關心、分享喜悅的方式，也多了一份與家人、朋友共同享受生活樂趣的機會。這是我在完成作品之外，最珍惜的收穫。</blockquote>
+    <div class="actions"><a class="button primary" href="#works">看貼圖作品</a><a class="button" href="#why">讀創作心得</a></div>
+  </div>
+  <figure><img src="assets/E8D33C62-2173-4C3E-A913-E982E3AB594D(2).jpeg" alt="Q 版創作者插畫" width="1033" height="1523"><figcaption>Q 版創作者插畫</figcaption></figure>
+</section>
+<article id="why" class="spread" tabindex="-1">
+  <div>
+    <h2>一、創作初心：用貼圖說出心裡的話</h2>
+    <p>這次學習 AI LINE 貼圖創作，我最初的想法很簡單，就是希望用自己創作的貼圖表達心意，讓日常互動更有趣，也讓自己與家人、朋友更加親近。</p>
+    <p>我選擇家人作為貼圖主角，把熟悉的模樣，搭配日常會用到的表情、動作與情境，分享生活中的喜怒哀樂。對我而言，貼圖不只是一張聊天時使用的圖片，也能傳達關心與愛。能用自己創作的貼圖與家人互動，是一件很有意思、也很開心的事。</p>
+  </div>
+  <img class="accent-image" src="assets/IMG_5394.PNG" alt="女孩眨眼送飛吻，文字為愛你喔" width="296" height="301" loading="lazy">
+</article>
+<section id="works" tabindex="-1">
+  <h2>貼圖作品</h2>
+  <div id="filters" class="actions" role="group" aria-label="作品分類">
+    <button data-group="all" aria-pressed="true">全部</button><button data-group="girl" aria-pressed="false">女孩貼圖</button><button data-group="dog" aria-pressed="false">恰口貼圖</button>
+  </div>
+  <div class="gallery" id="gallery"></div>
+</section>
+<article id="how" tabindex="-1">
+  <h2>二、創作歷程：一邊卡關，一邊慢慢學會</h2>
+  <div class="spread">
+    <div>
+      <p>從靜態、動態到全螢幕貼圖，每個階段都有需要摸索的地方。一開始，我沒有將圖片背景去背，幸好有老師耐心指導，助教也在旁協助，讓我一步步學習。</p>
+      <p>除了製作貼圖，購買代幣、上架與下載也讓我費了不少心思。我曾為了購買代幣，找過全家與 7-ELEVEN，最後才在 LINE 貼圖中完成購買；上網尋找下載方法時，還曾誤觸付費 App。動態貼圖上傳後，一度無法購買；全螢幕貼圖通過審核後，我再點選上架，收到可販售通知，卻仍找不到下載方式。遇到這些問題，我就請教老師，也請 AI 協助釐清操作步驟。</p>
+    </div>
+    <div>
+      <figure><img class="photo" src="assets/IMG_5311(1).JPG" alt="在電腦前一起操作" width="2048" height="1152" loading="lazy"><figcaption>在電腦前一起操作</figcaption></figure>
+      <div class="media-row"><a class="button" href="assets/1021起_蔡秋香_02(1).mp4">觀看狗狗貼圖操作影片</a></div>
+    </div>
+  </div>
+  <p>創作過程同樣需要反覆調整。當人物表情不夠自然、神韻不夠貼近本人時，我會再說明想修改的地方，請 AI 重新出圖，慢慢調整成自己想要的樣子。</p>
+  <p>其中，最讓我印象深刻的是「可愛恰口」系列。恰口因小傷就醫、打針後，身體突然癱軟。那段時間，我盼望牠趕快恢復健康，便為牠製作了一系列貼圖。看著貼圖裡牠可愛的模樣，也看著牠慢慢恢復健康，心裡很欣慰。</p>
+  <p>而我最滿意的作品，是孫女的「愛你」貼圖。透過 AI 創作，她可愛的神情呈現得十分傳神，讓這張貼圖把愛表達得很直接、很溫暖。</p>
+</article>
+<article id="growth" tabindex="-1">
+  <h2>三、學習與成長：原來，我也可以做到</h2>
+  <p>從完全不熟悉，到能完成自己的作品，我感受到學習的喜悅，也更體會到學習是無止盡的。原來，年輕人學習的事，我也可以慢慢學會，還能用自己的作品與孩子們互動，分享完成作品的快樂。</p>
+  <p>這次創作讓我學會如何與 AI 協作。想要做出符合心意的作品，自己要先說清楚想法，給出明確的提示詞，再仔細檢視成果，提出需要修改的地方，才能逐步完成自己想要的作品。</p>
+  <p>我也逐漸認識到，AI 雖然能提供廣泛的資訊，使用起來很便利，仍然可能出錯。因此，自己要保有判斷能力，察覺不合理或不符合需求的地方，不能將所有回答都照單全收。與 AI 反覆溝通、檢視及修改，也是這次學習很重要的一部分。</p>
+</article>
+<article id="story">
+  <h2>四、分享與感動：一句「太厲害了」的鼓勵</h2>
+  <p>第一次將貼圖分享給家人、朋友時，他們說：「太厲害了！」還有人馬上購買。看到自己的學習成果受到喜歡，我很開心，也更有動力繼續學習。</p>
+  <p>當家人的模樣成為貼圖，出現在日常聊天裡，彼此的互動也變得更有趣、更親近。尤其是孫女的「愛你」，用熟悉的神情傳達心意，讓我感受到科技可以這樣自然地融入生活。</p>
+  <p>透過這次創作，我多了一種表達關心、分享喜悅的方式，也多了一份與家人、朋友共同享受生活樂趣的機會。這是我在完成作品之外，最珍惜的收穫。</p>
+</article>
+<article id="reflection" class="spread" tabindex="-1">
+  <div>
+    <h2>五、整體心得：帶著感恩，繼續學習</h2>
+    <p>這次 AI LINE 貼圖創作，讓我從不熟悉到完成作品並上架，感受到「原來我也做得到」的喜悅。</p>
+    <p>能有這些成果，最要感恩的是我們無敵、超級有耐心又有愛心的依蓓老師！過程中雖然常常卡關，老師總是一步步耐心指導，讓我慢慢跟上；也感恩助教在旁協助。有您們真好！</p>
+    <p>這次經驗讓我體會到，學習沒有止境，科技也能為生活增添溫度。我期待繼續將所學運用在生活、工作與家庭中，讓日子更精彩，也讓自己與家人、朋友更加親近。</p>
+  </div>
+  <img class="accent-image" src="assets/IMG_5388.PNG" alt="女孩抱著愛心，文字為有您真好" width="281" height="273" loading="lazy">
+</article>
+</main>
+<footer><a class="button" href="#home">回到首頁</a></footer>
+<dialog id="preview" aria-labelledby="preview-title">
+  <h2 id="preview-title"></h2>
+  <div class="preview-media" id="preview-media"></div>
+  <div class="actions">
+    <button id="prev">上一張</button><button id="next">下一張</button><button id="play" hidden>播放動態貼圖</button><button id="close">關閉預覽</button>
+  </div>
+</dialog>
+<script>
+const works = [
+  ['IMG_5394.PNG','愛你喔','girl'], ['01 - 複製(1).png','比心','dog'],
+  ['01(2).png','比心','girl',true], ['02(1).png','拉彩炮','girl',true],
+  ['03(3).png','合掌','girl',true], ['05(2).png','捧生日蛋糕','girl',true],
+  ['08(2).png','抱枕休息','girl',true], ['IMG_5372.PNG','讚','girl'],
+  ['IMG_5381.PNG','開心','girl'], ['IMG_5388.PNG','有您真好','girl'], ['IMG_5391.PNG','繼續努力','girl'],
+  ['03(2).png','感動捏','dog'], ['09(2).png','向前衝','dog'],
+  ['10(2).png','放聲大哭','dog'], ['11(1).png','低頭落淚','dog'],
+  ['13(2).png','睡覺','dog'], ['14(2).png','真香','dog']
+].map(([file,label,group,animated]) => ({file,label,group,animated}));
+const byId = id => document.getElementById(id);
+const menu = byId('chapter-menu');
+const menuButton = byId('menu-button');
+const theme = byId('theme');
+const systemDark = matchMedia('(prefers-color-scheme: dark)');
+const root = document.documentElement;
+function setMenu(open){
+  menu.hidden = !open;
+  menuButton.setAttribute('aria-expanded', String(open));
+  menuButton.textContent = open ? '關閉選單' : '章節選單';
+}
+menuButton.onclick = () => setMenu(menu.hidden);
+menu.addEventListener('click', event => {
+  const link = event.target.closest('a');
+  if (!link) return;
+  setMenu(false);
+  document.querySelector(link.hash).focus({preventScroll:true});
+});
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && !menu.hidden && !byId('preview').open){
+    setMenu(false);
+    menuButton.focus();
+  }
+});
+function updateTheme(){
+  const dark = root.dataset.theme ? root.dataset.theme === 'dark' : systemDark.matches;
+  theme.textContent = dark ? '切換明亮模式' : '切換深色模式';
+  return dark;
+}
+try {
+  const savedTheme = localStorage.getItem('tch-theme');
+  if (savedTheme === 'dark' || savedTheme === 'light') root.dataset.theme = savedTheme;
+} catch {}
+updateTheme();
+systemDark.addEventListener('change',updateTheme);
+theme.onclick = () => {
+  root.dataset.theme = updateTheme() ? 'light' : 'dark';
+  try { localStorage.setItem('tch-theme',root.dataset.theme); } catch {}
+  updateTheme();
+};
+const preview = byId('preview');
+const play = byId('play');
+let visibleWorks = works;
+let current = 0;
+let playing = false;
+let opener;
+function workDescription(work){
+  return (work.group === 'girl' ? '女孩貼圖' : '恰口貼圖') + '：' + work.label;
+}
+function mediaFor(work, animate){
+  const image = new Image();
+  image.alt = workDescription(work);
+  const path = 'assets/' + encodeURIComponent(work.file);
+  if (!work.animated || animate){
+    image.src = path;
+    return image;
+  }
+  // Canvas draws the default still image of an APNG without autoplay.
+  const canvas = document.createElement('canvas');
+  canvas.width = canvas.height = 480;
+  canvas.setAttribute('role','img');
+  canvas.setAttribute('aria-label',image.alt);
+  image.onload = () => canvas.getContext('2d').drawImage(image,0,0,480,480);
+  image.src = path;
+  return canvas;
+}
+function renderGallery(){
+  byId('gallery').replaceChildren(...visibleWorks.map((work,index) => {
+    const button = document.createElement('button');
+    button.className = 'card' + (works.indexOf(work) < 2 ? ' featured' : '');
+    button.setAttribute('aria-label','放大貼圖：' + workDescription(work));
+    const label = document.createElement('span');
+    label.textContent = work.label;
+    button.append(mediaFor(work,false),label);
+    button.onclick = () => {
+      opener = button;
+      current = index;
+      playing = false;
+      renderPreview();
+      preview.showModal();
+      byId('close').focus();
+    };
+    return button;
+  }));
+}
+function renderPreview(){
+  const work = visibleWorks[current];
+  byId('preview-title').textContent = work.label;
+  byId('preview-media').replaceChildren(mediaFor(work,playing));
+  play.hidden = !work.animated;
+  play.textContent = playing ? '暫停動態貼圖' : '播放動態貼圖';
+}
+function movePreview(delta){
+  current = (current + delta + visibleWorks.length) % visibleWorks.length;
+  playing = false;
+  renderPreview();
+}
+byId('prev').onclick = () => movePreview(-1);
+byId('next').onclick = () => movePreview(1);
+byId('close').onclick = () => preview.close();
+play.onclick = () => { playing = !playing; renderPreview(); };
+preview.addEventListener('keydown',event => {
+  if (event.key === 'ArrowLeft' || event.key === 'ArrowRight'){
+    event.preventDefault();
+    movePreview(event.key === 'ArrowLeft' ? -1 : 1);
+    if (play.hidden && document.activeElement === play) byId('close').focus();
+  }
+});
+preview.addEventListener('close',() => {
+  byId('preview-media').replaceChildren();
+  opener?.focus();
+});
+byId('filters').addEventListener('click', event => {
+  const filter = event.target.closest('[data-group]');
+  if (!filter) return;
+  for (const button of byId('filters').querySelectorAll('button')){
+    button.setAttribute('aria-pressed',String(button === filter));
+  }
+  const group = filter.dataset.group;
+  visibleWorks = group === 'all' ? works : works.filter(work => work.group === group);
+  renderGallery();
+});
+renderGallery();
+</script>
+</body>
+</html>
